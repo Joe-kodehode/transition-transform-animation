@@ -1,0 +1,1246 @@
+/* =========================================================
+   GENERAL PAGE STYLES
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  line-height: 1.6;
+
+  color: #20242a;
+  background: #f5f7fa;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0 0 1rem;
+
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 2.5rem;
+}
+
+h3 {
+  margin-top: 0;
+  font-size: 1.35rem;
+}
+
+p {
+  max-width: 70ch;
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.site-header {
+  padding: 80px 0 60px;
+
+  color: white;
+  background: #20242a;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+
+  font-size: 0.8rem;
+  font-weight: 800;
+
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  opacity: 0.65;
+}
+
+.intro {
+  max-width: 650px;
+
+  font-size: 1.2rem;
+
+  color: #d8dde5;
+}
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  margin-top: 2rem;
+}
+
+.lesson-nav a {
+  padding: 0.7rem 1rem;
+
+  color: white;
+  text-decoration: none;
+
+  border: 1px solid #555d68;
+  border-radius: 999px;
+
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+
+.lesson-nav a:hover {
+  background: #3a414b;
+
+  transform: translateY(-3px);
+}
+
+/* =========================================================
+   QUICK REFERENCE
+   ========================================================= */
+
+.quick-reference {
+  padding: 60px 0;
+}
+
+.reference-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 1rem;
+}
+
+.reference-grid article {
+  padding: 1.5rem;
+
+  background: white;
+
+  border: 1px solid #e0e4e9;
+  border-radius: 12px;
+}
+
+.reference-grid article p {
+  color: #59616c;
+}
+
+.reference-grid code {
+  display: block;
+
+  padding: 0.75rem;
+
+  overflow-x: auto;
+
+  font-size: 0.85rem;
+
+  background: #f0f2f5;
+  border-radius: 6px;
+}
+
+/* =========================================================
+   LESSON SECTIONS
+   ========================================================= */
+
+.lesson-section {
+  padding: 80px 0;
+
+  border-top: 1px solid #dce0e5;
+}
+
+.section-heading {
+  margin-bottom: 3rem;
+}
+
+.section-heading > p:last-child {
+  color: #59616c;
+
+  font-size: 1.1rem;
+}
+
+/* =========================================================
+   LESSON EXAMPLES
+   ========================================================= */
+
+.lesson-example {
+  margin: 0 0 3rem;
+  padding: 2rem;
+
+  background: white;
+
+  border: 1px solid #e0e4e9;
+  border-radius: 14px;
+
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.lesson-example > p {
+  color: #59616c;
+}
+
+.example-box {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 180px;
+
+  margin: 1.5rem 0;
+  padding: 2rem;
+
+  overflow: hidden;
+
+  background: #eef1f5;
+
+  border: 1px dashed #c6ccd4;
+  border-radius: 10px;
+}
+
+pre {
+  margin: 0;
+  padding: 1.25rem;
+
+  overflow-x: auto;
+
+  color: #e8ecf1;
+
+  background: #20242a;
+
+  border-radius: 8px;
+}
+
+pre code {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   TRANSITIONS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   Basic transition
+   --------------------------------------------------------- */
+
+.transition-basic {
+  display: grid;
+
+  width: 130px;
+  height: 80px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: background 0.3s;
+}
+
+.transition-basic:hover {
+  background: tomato;
+}
+
+/* ---------------------------------------------------------
+   Multiple properties
+   --------------------------------------------------------- */
+
+.transition-multiple {
+  display: grid;
+
+  width: 150px;
+  height: 80px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border: 3px solid steelblue;
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s,
+    border-radius 0.3s;
+}
+
+.transition-multiple:hover {
+  background: rebeccapurple;
+  border-color: rebeccapurple;
+  border-radius: 30px;
+}
+
+/* ---------------------------------------------------------
+   Transition + transform
+   --------------------------------------------------------- */
+
+.transition-scale {
+  display: grid;
+
+  width: 140px;
+  height: 80px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: transform 0.4s;
+}
+
+.transition-scale:hover {
+  transform: scale(1.15);
+}
+
+/* ---------------------------------------------------------
+   Moving with a stationary hover area
+   --------------------------------------------------------- */
+
+.move-area {
+  display: flex;
+
+  align-items: center;
+
+  width: 300px;
+  height: 80px;
+
+  padding: 10px;
+
+  background: #dce2e9;
+
+  border-radius: 8px;
+}
+
+.move-box {
+  display: grid;
+
+  width: 100px;
+  height: 60px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  transition: transform 0.5s;
+}
+
+.move-area:hover .move-box {
+  transform: translateX(180px);
+}
+
+/* ---------------------------------------------------------
+   Transition buttons
+   --------------------------------------------------------- */
+
+.transition-buttons {
+  gap: 1rem;
+}
+
+.transition-buttons button {
+  padding: 0.8rem 1.2rem;
+
+  font: inherit;
+
+  color: #20242a;
+  background: white;
+
+  border: 2px solid #c8ced6;
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.2s;
+}
+
+.focus-button:focus {
+  outline: none;
+
+  color: white;
+  background: steelblue;
+}
+
+.active-button:active {
+  transform: scale(0.9);
+}
+
+/* ---------------------------------------------------------
+   Focus
+   --------------------------------------------------------- */
+
+.focus-input {
+  width: min(350px, 100%);
+
+  padding: 0.9rem 1rem;
+
+  font: inherit;
+
+  background: white;
+
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.focus-input:focus {
+  border-color: steelblue;
+
+  box-shadow: 0 0 0 4px rgba(70, 130, 180, 0.15);
+}
+
+/* ---------------------------------------------------------
+   Duration
+   --------------------------------------------------------- */
+
+.duration-demo {
+  display: grid;
+
+  gap: 1.2rem;
+
+  justify-items: stretch;
+}
+
+.duration-demo > div {
+  display: grid;
+
+  grid-template-columns: 60px 1fr;
+
+  align-items: center;
+
+  gap: 1rem;
+}
+
+.duration-track {
+  width: 100%;
+  height: 25px;
+
+  background: #d9dee5;
+
+  border-radius: 5px;
+}
+
+.duration-track > div {
+  width: 60px;
+  height: 100%;
+
+  background: steelblue;
+
+  border-radius: 5px;
+
+  transform: translateX(0);
+}
+
+.duration-demo:hover .duration-fast {
+  transform: translateX(250px);
+
+  transition: transform 0.2s;
+}
+
+.duration-demo:hover .duration-medium {
+  transform: translateX(250px);
+
+  transition: transform 1s;
+}
+
+.duration-demo:hover .duration-slow {
+  transform: translateX(250px);
+
+  transition: transform 2s;
+}
+
+/* ---------------------------------------------------------
+   Timing functions
+   --------------------------------------------------------- */
+
+.timing-functions {
+  display: grid;
+
+  gap: 1rem;
+}
+
+.timing-row {
+  display: grid;
+
+  grid-template-columns: 120px 1fr;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  width: 100%;
+}
+
+.timing-track {
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+  height: 50px;
+
+  padding: 5px;
+
+  background: #d9dee5;
+
+  border-radius: 8px;
+}
+
+.timing-box {
+  display: grid;
+
+  width: 45px;
+  height: 40px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 6px;
+
+  transform: translateX(0);
+
+  transition: transform 2s;
+}
+
+.timing-functions:hover .timing-box {
+  transform: translateX(100%);
+}
+
+.timing-box.linear {
+  transition-timing-function: linear;
+}
+
+.timing-box.ease {
+  transition-timing-function: ease;
+}
+
+.timing-box.ease-in {
+  transition-timing-function: ease-in;
+}
+
+.timing-box.ease-out {
+  transition-timing-function: ease-out;
+}
+
+.timing-box.ease-in-out {
+  transition-timing-function: ease-in-out;
+}
+
+/* ---------------------------------------------------------
+   Delay
+   --------------------------------------------------------- */
+
+.transition-delay {
+  display: grid;
+
+  width: 140px;
+  height: 80px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: transform 0.5s ease 0.5s;
+}
+
+.transition-delay:hover {
+  transform: translateY(-30px);
+}
+
+/* ---------------------------------------------------------
+   Shorthand
+   --------------------------------------------------------- */
+
+.transition-shorthand {
+  display: grid;
+
+  width: 140px;
+  height: 80px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: transform 0.5s ease-in-out 0.2s;
+}
+
+.transition-shorthand:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* =========================================================
+   TRANSFORMS
+   ========================================================= */
+
+.transform-stage {
+  justify-content: center;
+}
+
+.transform-demo {
+  display: grid;
+
+  width: 130px;
+  height: 70px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition: transform 0.4s;
+}
+
+/* ---------------------------------------------------------
+   Translate
+   --------------------------------------------------------- */
+
+.transform-demo.translate:hover {
+  transform: translate(40px, 20px);
+}
+
+/* ---------------------------------------------------------
+   Translate X
+   --------------------------------------------------------- */
+
+.transform-demo.translate-x:hover {
+  transform: translateX(80px);
+}
+
+/* ---------------------------------------------------------
+   Translate Y
+   --------------------------------------------------------- */
+
+.transform-demo.translate-y:hover {
+  transform: translateY(-30px);
+}
+
+/* ---------------------------------------------------------
+   Scale
+   --------------------------------------------------------- */
+
+.transform-demo.scale:hover {
+  transform: scale(1.3);
+}
+
+/* ---------------------------------------------------------
+   Scale X
+   --------------------------------------------------------- */
+
+.transform-demo.scale-x:hover {
+  transform: scaleX(1.5);
+}
+
+/* ---------------------------------------------------------
+   Rotate
+   --------------------------------------------------------- */
+
+.transform-demo.rotate:hover {
+  transform: rotate(20deg);
+}
+
+/* ---------------------------------------------------------
+   Negative rotate
+   --------------------------------------------------------- */
+
+.transform-demo.negative-rotate:hover {
+  transform: rotate(-20deg);
+}
+
+/* ---------------------------------------------------------
+   Skew
+   --------------------------------------------------------- */
+
+.transform-demo.skew:hover {
+  transform: skew(15deg);
+}
+
+/* ---------------------------------------------------------
+   Combined
+   --------------------------------------------------------- */
+
+.transform-demo.combined:hover {
+  transform: translateY(-10px) rotate(10deg) scale(1.1);
+}
+
+/* ---------------------------------------------------------
+   Transform origin
+   --------------------------------------------------------- */
+
+.transform-demo.origin {
+  transform-origin: top left;
+}
+
+.transform-demo.origin:hover {
+  transform: rotate(15deg);
+}
+
+/* ---------------------------------------------------------
+   Transform + transition
+   --------------------------------------------------------- */
+
+.transform-card-area {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 300px;
+  height: 120px;
+
+  background: #dce2e9;
+
+  border-radius: 10px;
+}
+
+.transform-card {
+  display: grid;
+
+  width: 150px;
+  height: 70px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  transition: transform 0.4s ease;
+}
+
+.transform-card-area:hover .transform-card {
+  transform: translateY(-15px) scale(1.05) rotate(2deg);
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   Basic animation
+   --------------------------------------------------------- */
+
+@keyframes move {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(200px);
+  }
+}
+
+.animation-stage {
+  justify-content: flex-start;
+}
+
+.animation-basic {
+  display: grid;
+
+  width: 100px;
+  height: 60px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  animation: move 2s;
+}
+
+/* ---------------------------------------------------------
+   Percentage keyframes
+   --------------------------------------------------------- */
+
+@keyframes colorChange {
+  0% {
+    background: steelblue;
+  }
+
+  50% {
+    background: tomato;
+  }
+
+  100% {
+    background: rebeccapurple;
+  }
+}
+
+.animation-percent {
+  display: grid;
+
+  width: 100px;
+  height: 60px;
+
+  place-items: center;
+
+  color: white;
+
+  border-radius: 8px;
+
+  animation: colorChange 3s infinite;
+}
+
+/* ---------------------------------------------------------
+   Spin
+   --------------------------------------------------------- */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animation-repeat {
+  display: grid;
+
+  width: 70px;
+  height: 70px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 50%;
+
+  font-size: 2rem;
+
+  animation: spin 2s infinite;
+}
+
+/* ---------------------------------------------------------
+   Alternate
+   --------------------------------------------------------- */
+
+.animation-alternate {
+  display: grid;
+
+  width: 100px;
+  height: 60px;
+
+  place-items: center;
+
+  color: white;
+  background: tomato;
+
+  border-radius: 8px;
+
+  animation: move 2s infinite alternate;
+}
+
+/* ---------------------------------------------------------
+   Animation timing
+   --------------------------------------------------------- */
+
+.animation-timing-stage {
+  position: relative;
+
+  display: block;
+
+  min-height: 160px;
+}
+
+@keyframes animationSlide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(200px);
+  }
+}
+
+.animation-timing {
+  display: grid;
+
+  width: 90px;
+  height: 40px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 6px;
+}
+
+.animation-timing.linear {
+  animation: animationSlide 2s linear infinite alternate;
+}
+
+.animation-timing.ease {
+  margin-top: 25px;
+
+  animation: animationSlide 2s ease infinite alternate;
+}
+
+/* ---------------------------------------------------------
+   Delay
+   --------------------------------------------------------- */
+
+.animation-delay {
+  display: grid;
+
+  width: 100px;
+  height: 60px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  animation: move 2s ease 1s infinite alternate;
+}
+
+/* ---------------------------------------------------------
+   Fill mode
+   --------------------------------------------------------- */
+
+.animation-forwards {
+  display: grid;
+
+  width: 100px;
+  height: 60px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  animation: move 2s forwards;
+}
+
+/* ---------------------------------------------------------
+   Combined animation
+   --------------------------------------------------------- */
+
+@keyframes exciting {
+  0% {
+    transform: translateX(0) rotate(0);
+
+    background: steelblue;
+  }
+
+  50% {
+    transform: translateX(100px) rotate(180deg);
+
+    background: tomato;
+  }
+
+  100% {
+    transform: translateX(200px) rotate(360deg);
+
+    background: rebeccapurple;
+  }
+}
+
+.animation-combined {
+  display: grid;
+
+  width: 100px;
+  height: 60px;
+
+  place-items: center;
+
+  color: white;
+
+  border-radius: 8px;
+
+  animation: exciting 3s infinite alternate;
+}
+
+/* ---------------------------------------------------------
+   Bounce
+   --------------------------------------------------------- */
+
+.bounce-stage {
+  align-items: flex-end;
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-80px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animation-bounce {
+  display: grid;
+
+  width: 70px;
+  height: 70px;
+
+  place-items: center;
+
+  color: white;
+  background: tomato;
+
+  border-radius: 50%;
+
+  animation: bounce 1s infinite;
+}
+
+/* ---------------------------------------------------------
+   Spinner
+   --------------------------------------------------------- */
+
+.spinner-stage {
+  justify-content: center;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+
+  border: 7px solid #cdd2d9;
+  border-top-color: steelblue;
+
+  border-radius: 50%;
+
+  animation: spin 1s linear infinite;
+}
+
+/* ---------------------------------------------------------
+   Animation shorthand
+   --------------------------------------------------------- */
+
+.animation-shorthand {
+  display: grid;
+
+  width: 100px;
+  height: 60px;
+
+  place-items: center;
+
+  color: white;
+  background: steelblue;
+
+  border-radius: 8px;
+
+  animation: move 2s ease-in-out 0.5s infinite alternate;
+}
+
+/* =========================================================
+   CHEAT SHEET
+   ========================================================= */
+
+.cheat-sheet {
+  padding: 80px 0;
+
+  border-top: 1px solid #dce0e5;
+}
+
+.cheat-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 1rem;
+}
+
+.cheat-grid > div {
+  padding: 1.5rem;
+
+  background: white;
+
+  border: 1px solid #e0e4e9;
+  border-radius: 12px;
+}
+
+.cheat-grid code {
+  display: block;
+
+  margin-bottom: 0.5rem;
+  padding: 0.65rem;
+
+  overflow-x: auto;
+
+  font-size: 0.8rem;
+
+  background: #f0f2f5;
+
+  border-radius: 5px;
+}
+
+.cheat-grid p {
+  color: #59616c;
+}
+
+/* =========================================================
+   FINAL CONCEPT
+   ========================================================= */
+
+.key-concept {
+  margin-top: 3rem;
+  padding: 2rem;
+
+  color: white;
+
+  background: #20242a;
+
+  border-radius: 14px;
+}
+
+.key-concept h3 {
+  margin-bottom: 1.5rem;
+}
+
+.concept-row {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 1rem;
+}
+
+.concept-row > div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 0.4rem;
+
+  padding: 1rem;
+
+  background: #303640;
+
+  border-radius: 8px;
+}
+
+.concept-row span {
+  color: #cbd1d9;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+  padding: 40px 0;
+
+  color: #cbd1d9;
+
+  background: #20242a;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 800px) {
+  .reference-grid,
+  .cheat-grid,
+  .concept-row {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-section {
+    padding: 60px 0;
+  }
+
+  .lesson-example {
+    padding: 1.25rem;
+  }
+
+  .example-box {
+    min-height: 160px;
+  }
+
+  .timing-row {
+    grid-template-columns: 90px 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .site-header {
+    padding: 50px 0 40px;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .example-box {
+    padding: 1rem;
+  }
+
+  pre code {
+    font-size: 0.75rem;
+  }
+}

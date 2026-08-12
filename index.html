@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CSS Transitions, Transforms & Animations</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="site-header">
+      <div class="container">
+        <p class="eyebrow">CSS Reference Lesson</p>
+
+        <h1>Transitions, Transforms & Animations</h1>
+
+        <p class="intro">
+          Learn how to make elements change, move, rotate, resize and animate
+          using CSS.
+        </p>
+
+        <nav class="lesson-nav">
+          <a href="#transitions">Transitions</a>
+          <a href="#transforms">Transforms</a>
+          <a href="#animations">Animations</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- =========================================================
+             QUICK REFERENCE
+             ========================================================= -->
+
+      <section class="quick-reference">
+        <h2>The Big Picture</h2>
+
+        <div class="reference-grid">
+          <article>
+            <h3>Transition</h3>
+
+            <p>
+              Controls <strong>how a property changes</strong>
+              from one value to another.
+            </p>
+
+            <code> transition: property duration; </code>
+          </article>
+
+          <article>
+            <h3>Transform</h3>
+
+            <p>
+              Changes the <strong>position, size or rotation</strong>
+              of an element.
+            </p>
+
+            <code> transform: translate(...); </code>
+          </article>
+
+          <article>
+            <h3>Animation</h3>
+
+            <p>
+              Creates more complex movement using
+              <strong>keyframes</strong>.
+            </p>
+
+            <code> animation: name duration; </code>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+             TRANSITIONS
+             ========================================================= -->
+
+      <section id="transitions" class="lesson-section">
+        <div class="section-heading">
+          <p class="eyebrow">01</p>
+
+          <h2>CSS Transitions</h2>
+
+          <p>
+            A transition makes a CSS property change gradually instead of
+            instantly.
+          </p>
+        </div>
+
+        <!-- Basic transition -->
+
+        <article class="lesson-example">
+          <h3>Basic Transition</h3>
+
+          <p>
+            A transition needs a property to transition and a duration. Here,
+            the background colour changes smoothly when you hover over the box.
+          </p>
+
+          <div class="example-box">
+            <div class="transition-basic">Hover me</div>
+          </div>
+
+          <pre><code>.box {
+    background: steelblue;
+    transition: background 0.3s;
+}
+
+.box:hover {
+    background: tomato;
+}</code></pre>
+        </article>
+
+        <!-- Multiple properties -->
+
+        <article class="lesson-example">
+          <h3>Transitioning Multiple Properties</h3>
+
+          <p>
+            You can transition several properties at the same time. Separate the
+            properties with commas.
+          </p>
+
+          <div class="example-box">
+            <div class="transition-multiple">Hover me</div>
+          </div>
+
+          <pre><code>.box {
+    background: steelblue;
+    color: white;
+    border-radius: 8px;
+
+    transition:
+        background 0.3s,
+        color 0.3s,
+        border-radius 0.3s;
+}
+
+.box:hover {
+    background: rebeccapurple;
+    border-radius: 30px;
+}</code></pre>
+        </article>
+
+        <!-- Transform with transition -->
+
+        <article class="lesson-example">
+          <h3>Transition + Transform</h3>
+
+          <p>
+            Transforms happen immediately by default. Adding a transition makes
+            the transform happen smoothly.
+          </p>
+
+          <div class="example-box">
+            <div class="transition-scale">Hover me</div>
+          </div>
+
+          <pre><code>.box {
+    transition: transform 0.4s;
+}
+
+.box:hover {
+    transform: scale(1.15);
+}</code></pre>
+        </article>
+
+        <!-- Important hover movement example -->
+
+        <article class="lesson-example">
+          <h3>Moving an Element with Hover</h3>
+
+          <p>
+            There is an important problem when using
+            <code>:hover</code> to move an element. If the element moves away
+            from the mouse, it can stop being hovered and move back again.
+          </p>
+
+          <p>
+            A common solution is to put the hover state on a
+            <strong>stationary parent</strong>.
+          </p>
+
+          <div class="example-box">
+            <div class="move-area">
+              <div class="move-box">Move me</div>
+            </div>
+          </div>
+
+          <pre><code>.move-area {
+    width: 300px;
+    height: 80px;
+}
+
+.box {
+    transition: transform 0.5s;
+}
+
+.move-area:hover .box {
+    transform: translateX(150px);
+}</code></pre>
+        </article>
+
+        <!-- Transition is not only hover -->
+
+        <article class="lesson-example">
+          <h3>Transitions Are Not Only for Hover</h3>
+
+          <p>
+            <code>transition</code> does not mean "hover effect". A transition
+            works whenever a CSS property changes. The change can come from many
+            different things.
+          </p>
+
+          <div class="example-box transition-buttons">
+            <button class="focus-button">Click / focus me</button>
+
+            <button class="active-button">Press me</button>
+          </div>
+
+          <pre><code>button {
+    transition:
+        background 0.3s,
+        transform 0.2s;
+}
+
+button:focus {
+    background: steelblue;
+    color: white;
+}
+
+button:active {
+    transform: scale(0.9);
+}</code></pre>
+        </article>
+
+        <!-- Focus -->
+
+        <article class="lesson-example">
+          <h3>Transition with :focus</h3>
+
+          <p>
+            The <code>:focus</code> state is commonly used with form fields.
+            Click inside the input to see the transition.
+          </p>
+
+          <div class="example-box">
+            <input
+              class="focus-input"
+              type="text"
+              placeholder="Click inside me"
+            />
+          </div>
+
+          <pre><code>input {
+    border: 2px solid #ccc;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: steelblue;
+}</code></pre>
+        </article>
+
+        <!-- Transition timing -->
+
+        <article class="lesson-example">
+          <h3>Transition Duration</h3>
+
+          <p>
+            The duration controls how long a transition takes. A shorter
+            duration feels faster, while a longer duration feels slower.
+          </p>
+
+          <div class="example-box duration-demo">
+            <div>
+              <span>0.2s</span>
+
+              <div class="duration-track">
+                <div class="duration-fast"></div>
+              </div>
+            </div>
+
+            <div>
+              <span>1s</span>
+
+              <div class="duration-track">
+                <div class="duration-medium"></div>
+              </div>
+            </div>
+
+            <div>
+              <span>2s</span>
+
+              <div class="duration-track">
+                <div class="duration-slow"></div>
+              </div>
+            </div>
+          </div>
+
+          <pre><code>.fast {
+    transition: transform 0.2s;
+}
+
+.medium {
+    transition: transform 1s;
+}
+
+.slow {
+    transition: transform 2s;
+}</code></pre>
+        </article>
+
+        <!-- Timing functions -->
+
+        <article class="lesson-example">
+          <h3>Transition Timing Functions</h3>
+
+          <p>
+            A timing function controls how quickly the transition moves through
+            its duration.
+          </p>
+
+          <p>
+            Common values include
+            <code>linear</code>, <code>ease</code>, <code>ease-in</code>,
+            <code>ease-out</code> and <code>ease-in-out</code>.
+          </p>
+
+          <div class="example-box timing-functions">
+            <div class="timing-row">
+              <span>linear</span>
+
+              <div class="timing-track">
+                <div class="timing-box linear">→</div>
+              </div>
+            </div>
+
+            <div class="timing-row">
+              <span>ease</span>
+
+              <div class="timing-track">
+                <div class="timing-box ease">→</div>
+              </div>
+            </div>
+
+            <div class="timing-row">
+              <span>ease-in</span>
+
+              <div class="timing-track">
+                <div class="timing-box ease-in">→</div>
+              </div>
+            </div>
+
+            <div class="timing-row">
+              <span>ease-out</span>
+
+              <div class="timing-track">
+                <div class="timing-box ease-out">→</div>
+              </div>
+            </div>
+
+            <div class="timing-row">
+              <span>ease-in-out</span>
+
+              <div class="timing-track">
+                <div class="timing-box ease-in-out">→</div>
+              </div>
+            </div>
+          </div>
+
+          <pre><code>.box {
+    transition:
+        transform 2s ease-in-out;
+}</code></pre>
+        </article>
+
+        <!-- Delay -->
+
+        <article class="lesson-example">
+          <h3>Transition Delay</h3>
+
+          <p>A delay makes the browser wait before starting the transition.</p>
+
+          <div class="example-box">
+            <div class="transition-delay">Hover me</div>
+          </div>
+
+          <pre><code>.box {
+    transition:
+        transform 0.5s ease 0.5s;
+}</code></pre>
+        </article>
+
+        <!-- Shorthand -->
+
+        <article class="lesson-example">
+          <h3>The Transition Shorthand</h3>
+
+          <p>
+            The shorthand lets you write several transition properties in one
+            declaration.
+          </p>
+
+          <div class="example-box">
+            <div class="transition-shorthand">Hover me</div>
+          </div>
+
+          <pre><code>transition:
+    transform 0.5s ease-in-out 0.2s;
+
+/*
+property       transform
+duration       0.5s
+timing         ease-in-out
+delay          0.2s
+*/</code></pre>
+        </article>
+      </section>
+
+      <!-- =========================================================
+             TRANSFORMS
+             ========================================================= -->
+
+      <section id="transforms" class="lesson-section">
+        <div class="section-heading">
+          <p class="eyebrow">02</p>
+
+          <h2>CSS Transforms</h2>
+
+          <p>
+            Transforms allow you to change an element's position, size, rotation
+            or angle without changing the normal document layout.
+          </p>
+        </div>
+
+        <!-- Translate -->
+
+        <article class="lesson-example">
+          <h3>Translate</h3>
+
+          <p>
+            <code>translate()</code> moves an element from its original
+            position. The first value controls horizontal movement and the
+            second controls vertical movement.
+          </p>
+
+          <div class="example-box transform-stage">
+            <div class="transform-demo translate">Hover me</div>
+          </div>
+
+          <pre><code>.box:hover {
+    transform: translate(40px, 20px);
+}</code></pre>
+        </article>
+
+        <!-- Translate X -->
+
+        <article class="lesson-example">
+          <h3>Translate X</h3>
+
+          <p>
+            <code>translateX()</code> moves an element horizontally. Positive
+            values move right and negative values move left.
+          </p>
+
+          <div class="example-box transform-stage">
+            <div class="transform-demo translate-x">Hover me</div>
+          </div>
+
+          <pre><code>.box:hover {
+    transform: translateX(80px);
+}</code></pre>
+        </article>
+
+        <!-- Translate Y -->
+
+        <article class="lesson-example">
+          <h3>Translate Y</h3>
+
+          <p>
+            <code>translateY()</code> moves an element vertically. Positive
+            values move down and negative values move up.
+          </p>
+
+          <div class="example-box transform-stage">
+            <div class="transform-demo translate-y">Hover me</div>
+          </div>
+
+          <pre><code>.box:hover {
+    transform: translateY(-30px);
+}</code></pre>
+        </article>
+
+        <!-- Scale -->
+
+        <article class="lesson-example">
+          <h3>Scale</h3>
+
+          <p>
+            <code>scale()</code> changes the size of an element.
+            <code>1</code> is the original size, <code>2</code> is twice the
+            size and <code>0.5</code> is half the size.
+          </p>
+
+          <div class="example-box transform-stage">
+            <div class="transform-demo scale">Hover me</div>
+          </div>
+
+          <pre><code>.box:hover {
+    transform: scale(1.3);
+}</code></pre>
+        </article>
+
+        <!-- Scale X -->
+
+        <article class="lesson-example">
+          <h3>Scale X and Scale Y</h3>
+
+          <p>
+            You can scale an element horizontally or vertically using
+            <code>scaleX()</code> and <code>scaleY()</code>.
+          </p>
+
+          <div class="example-box transform-stage">
+            <div class="transform-demo scale-x">Hover me</div>
+          </div>
+
+          <pre><code>.box:hover {
+    transform: scaleX(1.5);
+}
+
+/* Vertical scaling */
+
+.box:hover {
+    transform: scaleY(1.5);
+}</code></pre>
+        </article>
+
+        <!-- Rotate -->
+
+        <article class="lesson-example">
+          <h3>Rotate</h3>
+
+          <p>
+            <code>rotate()</code> turns an element around its transform origin.
+            Degrees are written using <code>deg</code>.
+          </p>
+
+          <div class="example-box transform-stage">
+            <div class="transform-demo rotate">Hover me</div>
+          </div>
+
+          <pre><code>.box:hover {
+    transform: rotate(20deg);
+}</code></pre>
+        </article>
+
+        <!-- Negative rotation -->
+
+        <article class="lesson-example">
+          <h3>Negative Rotation</h3>
+
+          <p>Negative degrees rotate the element in the opposite direction.</p>
+
+          <div class="example-box transform-stage">
+            <div class="transform-demo negative-rotate">Hover me</div>
+          </div>
+
+          <pre><code>.box:hover {
+    transform: rotate(-20deg);
+}</code></pre>
+        </article>
+
+        <!-- Skew -->
+
+        <article class="lesson-example">
+          <h3>Skew</h3>
+
+          <p>
+            <code>skew()</code> slants an element. It can be useful for creating
+            angled or distorted effects.
+          </p>
+
+          <div class="example-box transform-stage">
+            <div class="transform-demo skew">Hover me</div>
+          </div>
+
+          <pre><code>.box:hover {
+    transform: skew(15deg);
+}</code></pre>
+        </article>
+
+        <!-- Combining transforms -->
+
+        <article class="lesson-example">
+          <h3>Combining Transforms</h3>
+
+          <p>
+            Multiple transforms can be used together in the same
+            <code>transform</code> declaration.
+          </p>
+
+          <div class="example-box transform-stage">
+            <div class="transform-demo combined">Hover me</div>
+          </div>
+
+          <pre><code>.box:hover {
+    transform:
+        translateY(-10px)
+        rotate(10deg)
+        scale(1.1);
+}</code></pre>
+        </article>
+
+        <!-- Transform origin -->
+
+        <article class="lesson-example">
+          <h3>Transform Origin</h3>
+
+          <p>
+            By default, transforms happen around the centre of an element.
+            <code>transform-origin</code> lets you change that point.
+          </p>
+
+          <div class="example-box transform-stage">
+            <div class="transform-demo origin">Hover me</div>
+          </div>
+
+          <pre><code>.box {
+    transform-origin: top left;
+    transition: transform 0.5s;
+}
+
+.box:hover {
+    transform: rotate(15deg);
+}</code></pre>
+        </article>
+
+        <!-- Transform + transition -->
+
+        <article class="lesson-example">
+          <h3>Transform + Transition</h3>
+
+          <p>
+            A transform happens instantly unless we add a transition. Combining
+            these two properties is one of the most common CSS effects.
+          </p>
+
+          <div class="example-box">
+            <div class="transform-card-area">
+              <div class="transform-card">Hover the area</div>
+            </div>
+          </div>
+
+          <pre><code>.card {
+    transition: transform 0.4s ease;
+}
+
+.card-area:hover .card {
+    transform:
+        translateY(-15px)
+        scale(1.05)
+        rotate(2deg);
+}</code></pre>
+        </article>
+      </section>
+
+      <!-- =========================================================
+             ANIMATIONS
+             ========================================================= -->
+
+      <section id="animations" class="lesson-section">
+        <div class="section-heading">
+          <p class="eyebrow">03</p>
+
+          <h2>CSS Animations</h2>
+
+          <p>
+            Animations allow an element to change through multiple states over
+            time. CSS animations use
+            <code>@keyframes</code> to describe those states.
+          </p>
+        </div>
+
+        <!-- Basic animation -->
+
+        <article class="lesson-example">
+          <h3>A Basic Animation</h3>
+
+          <p>
+            First create a set of keyframes. Then apply the animation to an
+            element using the animation name and duration.
+          </p>
+
+          <div class="example-box animation-stage">
+            <div class="animation-basic">Watch me</div>
+          </div>
+
+          <pre><code>@keyframes move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(200px);
+    }
+}
+
+.box {
+    animation: move 2s;
+}</code></pre>
+        </article>
+
+        <!-- Percentages -->
+
+        <article class="lesson-example">
+          <h3>Using Percentages in Keyframes</h3>
+
+          <p>
+            Instead of only using <code>from</code> and <code>to</code>, you can
+            use percentages to create multiple stages.
+          </p>
+
+          <div class="example-box animation-stage">
+            <div class="animation-percent">Watch me</div>
+          </div>
+
+          <pre><code>@keyframes colorChange {
+
+    0% {
+        background: steelblue;
+    }
+
+    50% {
+        background: tomato;
+    }
+
+    100% {
+        background: rebeccapurple;
+    }
+
+}
+
+.box {
+    animation: colorChange 3s;
+}</code></pre>
+        </article>
+
+        <!-- Iteration count -->
+
+        <article class="lesson-example">
+          <h3>Animation Iteration Count</h3>
+
+          <p>
+            By default, an animation runs once.
+            <code>animation-iteration-count</code> controls how many times it
+            runs. Use <code>infinite</code> to repeat forever.
+          </p>
+
+          <div class="example-box animation-stage">
+            <div class="animation-repeat">↻</div>
+          </div>
+
+          <pre><code>.box {
+    animation: spin 2s infinite;
+}</code></pre>
+        </article>
+
+        <!-- Direction -->
+
+        <article class="lesson-example">
+          <h3>Animation Direction</h3>
+
+          <p>
+            <code>animation-direction</code> controls which direction the
+            animation plays. <code>alternate</code>
+            makes it play forwards and then backwards.
+          </p>
+
+          <div class="example-box animation-stage">
+            <div class="animation-alternate">Watch me</div>
+          </div>
+
+          <pre><code>.box {
+    animation:
+        move 2s infinite alternate;
+}</code></pre>
+        </article>
+
+        <!-- Timing -->
+
+        <article class="lesson-example">
+          <h3>Animation Timing Function</h3>
+
+          <p>
+            Just like transitions, animations can use timing functions such as
+            <code>linear</code>, <code>ease</code>, <code>ease-in</code> and
+            <code>ease-out</code>.
+          </p>
+
+          <div class="example-box animation-timing-stage">
+            <div class="animation-timing linear">linear</div>
+
+            <div class="animation-timing ease">ease</div>
+          </div>
+
+          <pre><code>.box {
+    animation:
+        move 2s linear infinite;
+}</code></pre>
+        </article>
+
+        <!-- Delay -->
+
+        <article class="lesson-example">
+          <h3>Animation Delay</h3>
+
+          <p>
+            <code>animation-delay</code> makes the browser wait before starting
+            the animation.
+          </p>
+
+          <div class="example-box animation-stage">
+            <div class="animation-delay">Delayed</div>
+          </div>
+
+          <pre><code>.box {
+    animation:
+        move 2s ease 1s;
+}</code></pre>
+        </article>
+
+        <!-- Fill mode -->
+
+        <article class="lesson-example">
+          <h3>Animation Fill Mode</h3>
+
+          <p>
+            <code>animation-fill-mode</code> controls what happens before and
+            after an animation runs. <code>forwards</code> makes the element
+            keep the styles from the final keyframe.
+          </p>
+
+          <div class="example-box animation-stage">
+            <div class="animation-forwards">Watch me</div>
+          </div>
+
+          <pre><code>.box {
+    animation:
+        move 2s forwards;
+}</code></pre>
+        </article>
+
+        <!-- Combined -->
+
+        <article class="lesson-example">
+          <h3>Combining Multiple Properties</h3>
+
+          <p>
+            Keyframes can change several properties at the same time. Here the
+            element moves, rotates and changes colour.
+          </p>
+
+          <div class="example-box animation-stage">
+            <div class="animation-combined">Watch me</div>
+          </div>
+
+          <pre><code>@keyframes exciting {
+
+    0% {
+        transform: translateX(0) rotate(0);
+        background: steelblue;
+    }
+
+    50% {
+        transform: translateX(100px) rotate(180deg);
+        background: tomato;
+    }
+
+    100% {
+        transform: translateX(200px) rotate(360deg);
+        background: rebeccapurple;
+    }
+
+}
+
+.box {
+    animation:
+        exciting 3s infinite alternate;
+}</code></pre>
+        </article>
+
+        <!-- Bounce -->
+
+        <article class="lesson-example">
+          <h3>Building a Bouncing Animation</h3>
+
+          <p>
+            Multiple keyframe stages allow us to create more realistic movement.
+          </p>
+
+          <div class="example-box bounce-stage">
+            <div class="animation-bounce">Bounce</div>
+          </div>
+
+          <pre><code>@keyframes bounce {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-80px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+
+}
+
+.box {
+    animation: bounce 1s infinite;
+}</code></pre>
+        </article>
+
+        <!-- Spinner -->
+
+        <article class="lesson-example">
+          <h3>A Loading Spinner</h3>
+
+          <p>
+            Animations are often used for things like loading indicators. Here
+            we continuously rotate an element.
+          </p>
+
+          <div class="example-box spinner-stage">
+            <div class="spinner"></div>
+          </div>
+
+          <pre><code>@keyframes spin {
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+.spinner {
+    animation:
+        spin 1s linear infinite;
+}</code></pre>
+        </article>
+
+        <!-- Animation shorthand -->
+
+        <article class="lesson-example">
+          <h3>Animation Shorthand</h3>
+
+          <p>
+            The <code>animation</code> shorthand lets you write several
+            animation properties in one declaration.
+          </p>
+
+          <div class="example-box animation-stage">
+            <div class="animation-shorthand">Watch me</div>
+          </div>
+
+          <pre><code>animation:
+    move
+    2s
+    ease-in-out
+    0.5s
+    infinite
+    alternate;
+
+/*
+name
+duration
+timing-function
+delay
+iteration-count
+direction
+*/</code></pre>
+        </article>
+      </section>
+
+      <!-- =========================================================
+             FINAL CHEAT SHEET
+             ========================================================= -->
+
+      <section class="cheat-sheet">
+        <div class="section-heading">
+          <p class="eyebrow">Quick Reference</p>
+
+          <h2>Remember These</h2>
+        </div>
+
+        <div class="cheat-grid">
+          <div>
+            <h3>Transition</h3>
+
+            <code> transition: transform 0.3s ease; </code>
+
+            <p>Controls how a property changes from one value to another.</p>
+          </div>
+
+          <div>
+            <h3>Transform</h3>
+
+            <code> transform: translateX(20px); </code>
+
+            <code> transform: scale(1.2); </code>
+
+            <code> transform: rotate(10deg); </code>
+
+            <p>Moves, resizes, rotates or skews an element.</p>
+          </div>
+
+          <div>
+            <h3>Animation</h3>
+
+            <code> animation: bounce 2s infinite; </code>
+
+            <p>
+              Creates a sequence of changes using
+              <code>@keyframes</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="key-concept">
+          <h3>The Most Important Difference</h3>
+
+          <div class="concept-row">
+            <div>
+              <strong>Transform</strong>
+              <span>Changes the element.</span>
+            </div>
+
+            <div>
+              <strong>Transition</strong>
+              <span>Controls how a change happens.</span>
+            </div>
+
+            <div>
+              <strong>Animation</strong>
+              <span>Creates a sequence of changes.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer>
+      <div class="container">
+        <p>CSS Reference: Transitions · Transforms · Animations</p>
+      </div>
+    </footer>
+  </body>
+</html>
